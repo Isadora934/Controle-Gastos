@@ -5,6 +5,6 @@ public interface Menu {
     int menuTransacoes();
     int menuModificacao();
     void menuSaldo();
-    void InicioExtrato();
+    void infoExtrato();
 }
 

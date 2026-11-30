@@ -2,11 +2,9 @@ package Transacoes;
 
 public class Categoria {
     private String nomeCat;
-    private String tipo;
 
-    public Categoria (String nomeCat, String tipo){
+    public Categoria (String nomeCat){
         this.nomeCat = nomeCat;
-        this.tipo = tipo;
     }
 
     public String getNomeCat() {
@@ -16,7 +14,4 @@ public class Categoria {
         this.nomeCat = nomeCat;
     }
 
-    public String getTipo() {
-        return tipo;
-    }
 }

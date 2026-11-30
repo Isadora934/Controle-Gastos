@@ -1,5 +1,8 @@
 package Transacoes;
 
+import Excecoes.NomeInvalidoOuNuloException;
+import Excecoes.ValorInvalidoException;
+
 import java.math.BigDecimal;
 
 public abstract class Transacoes{
@@ -13,7 +16,7 @@ public abstract class Transacoes{
     protected  Categoria planoDeContas;
     protected  BigDecimal valor;
 
-    public Transacoes(String nome, String descricao, BigDecimal valor, Categoria categoria){
+    public Transacoes(String nome, String descricao, BigDecimal valor, Categoria categoria) throws NomeInvalidoOuNuloException {
         //faltam as exceções, mas acho que isso pode ficar na classe de exceções
         contador++; //aqui contador recebe 1 toda vez que uma nova Transação é criada
         this.identificador = contador;
@@ -21,6 +24,14 @@ public abstract class Transacoes{
         this.descricao = descricao;
         this.valor = valor;
         this.planoDeContas = categoria;
+
+        if (nomeTrans == null || nomeTrans.isBlank()) {
+            throw new NomeInvalidoOuNuloException("Preencha o nome da transacao. \n");
+        }
+        if (descricao == null || descricao.isBlank()){
+            throw new NomeInvalidoOuNuloException("Preencha a descricao da transacao. \n");
+        }
+
     }
 
     //apenas valor usa set, pois é o único que deve ser mudado
@@ -37,15 +48,42 @@ public abstract class Transacoes{
     public String getData() {
         return data;
     }
-    void setValor(BigDecimal valor) { // unico atributo que pode ter seu valor alterado
-        this.valor = valor;
-    }
     public BigDecimal getValor() {
         return valor;
     }
-    public void atualizar(BigDecimal valor){
+    public  Categoria getPlanoDeContas() {
+        return planoDeContas;
+    }
+
+    public void setNomeTrans(String nomeTrans) {
+        this.nomeTrans = nomeTrans;
+    }
+
+    public void setDescricao(String descricao) {
+        this.descricao = descricao;
+    }
+
+    public void setPlanoDeContas(String nomeCategoria) {
+        this.planoDeContas.setNomeCat(nomeCategoria);
+    }
+
+    public void setIdentificador(int identificador) {
+        this.identificador = identificador;
+    }
+
+    public void atualizar(BigDecimal valor) {
         this.valor = valor;
 
     }
+    void setValor(BigDecimal valor) throws ValorInvalidoException {
+        // unico atributo que pode ter seu valor alterado
+        this.valor = valor;
+
+        if (valor.compareTo(valor) <= 0) {
+            throw new ValorInvalidoException("Por favor, digite um valor maior que 0. ");
+        }
+    }
+
+
     public abstract BigDecimal calcularEfeitoSaldo();
 }
