@@ -1,9 +1,11 @@
 package Transacoes;
 
-import Excecoes.NomeInvalidoOuNuloException;
-import Excecoes.ValorInvalidoException;
+import excecoes.NomeInvalidoOuNuloException;
+import excecoes.ValorInvalidoException;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public abstract class Transacoes{
     private static int contador = 0; //
@@ -18,12 +20,16 @@ public abstract class Transacoes{
 
     public Transacoes(String nome, String descricao, BigDecimal valor, Categoria categoria) throws NomeInvalidoOuNuloException {
         //faltam as exceções, mas acho que isso pode ficar na classe de exceções
-        contador++; //aqui contador recebe 1 toda vez que uma nova Transação é criada
+        contador++; //aqui contador recebe 1 toda que uma nova Transação é criada
         this.identificador = contador;
         this.nomeTrans = nome;
         this.descricao = descricao;
         this.valor = valor;
         this.planoDeContas = categoria;
+
+        LocalDate dataHoje = LocalDate.now();
+        DateTimeFormatter dataCorreta = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        data = dataHoje.format(dataCorreta);
 
         if (nomeTrans == null || nomeTrans.isBlank()) {
             throw new NomeInvalidoOuNuloException("Preencha o nome da transacao. \n");
@@ -76,7 +82,7 @@ public abstract class Transacoes{
 
     }
     void setValor(BigDecimal valor) throws ValorInvalidoException {
-        // unico atributo que pode ter seu valor alterado
+        // unico atributo que pode ter o valor alterado
         this.valor = valor;
 
         if (valor.compareTo(valor) <= 0) {

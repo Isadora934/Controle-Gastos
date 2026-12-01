@@ -1,20 +1,20 @@
 package RegrasNegocio;
 
-import Excecoes.CategoriaNaoDefinidaException;
-import Excecoes.NomeInvalidoOuNuloException;
-import Excecoes.SaldoInsuficienteException;
-import Excecoes.ValorInvalidoException;
-import Interfaces.Menu;
-import Interfaces.Metodos;
+import excecoes.CategoriaNaoDefinidaException;
+import excecoes.NomeInvalidoOuNuloException;
+import excecoes.SaldoInsuficienteException;
+import excecoes.ValorInvalidoException;
+import interfaces.Menu;
+import interfaces.Metodos;
 
-import java.math.BigDecimal;
 import java.util.Scanner;
 
-import static Transacoes.Main.acharTransacao;
+
+import static app.Main.acharTransacao;
 
 public class Titular implements Menu, Metodos {
-    Scanner sc = new Scanner(System.in);
-    protected Conta conta = new Conta();
+    private final Scanner sc;
+    protected Conta conta;
 
     private static String nome;
     private String cpf;
@@ -24,6 +24,15 @@ public class Titular implements Menu, Metodos {
     private boolean senhaValida;
     private boolean cpfValido;
 
+    private static String linha = "-";
+    private static String linha2 = "-=";
+    private static String linha3 = "_";
+
+    public Titular(Scanner sc) {
+        this.sc = sc;
+        conta = new Conta(sc);
+    }
+
     public Conta getConta() {
         return conta;
     }
@@ -32,9 +41,7 @@ public class Titular implements Menu, Metodos {
 
         // EXECEÇOES
 
-        String menuCadastroUp = """
-                ___________________________________________________________________________________
-                -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+        String menuCadastroUp = linha3.repeat(120) + "\n" + linha2.repeat(60) + "\n" + """
                                       BEM VINDO AO CONTROLE DE GASTOS!
                 """;
 
@@ -46,11 +53,14 @@ public class Titular implements Menu, Metodos {
         System.out.println(menuCadastroUp);
         System.out.println("Informe seu nome: ");
         nome = sc.nextLine();
+        //colocar execeção
         System.out.println("Informe seu cpf: ");
         cpf = sc.nextLine();
+        //colocar execeção
         System.out.println("Crie uma senha: ");
         senha = sc.nextLine();
-        System.out.println(menuCadastroDw);
+        //colocar execeção
+        System.out.println(linha2.repeat(60) + "\n" + linha3.repeat(120) + "\n");
 
     }
 
@@ -65,9 +75,7 @@ public class Titular implements Menu, Metodos {
     @Override
     public void menuInicial() {
 
-        String menuInicial = """
-                ___________________________________________________________________________________
-                -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+        String menuInicial =  linha3.repeat(120) + "\n" + linha2.repeat(60) + "\n" + """
                 O que deseja fazer hoje %s?
                 
                 1. Inserir Transação
@@ -86,20 +94,20 @@ public class Titular implements Menu, Metodos {
 
     @Override
     public int menuTransacoes(){
-        String menuTransacoes = """
-              ___________________________________________________________________________________
-              -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+        String menuTransacoes = linha3.repeat(120) + "\n" + linha2.repeat(60) + "\n" + """
                 Qual é o tipo de transação que você deseja fazer?
-                
-                1. Receita
-                2. Despesa
+              
+                1. Receita:
+                (Salario, Honorarios, Bonus, Outros)
+                2. Despesa:
+                (Conta, Luz, Outros)
                 0. Voltar
               ___________________________________________________________________________________
               -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
-                """;
+              """;
         System.out.println(menuTransacoes);
 
-        int escolha = sc.nextInt();
+        int escolha = Integer.parseInt(sc.nextLine().trim());
         return escolha;
 
     }
@@ -115,11 +123,13 @@ public class Titular implements Menu, Metodos {
                 2. Valor
                 3. Categoria
                 4. Tipo
+                0. Voltar
                 ___________________________________________________________________________________
                 -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
                 """;
         System.out.println(menuRemocao);
         int escolha = sc.nextInt();
+        sc.nextLine();
 
         return escolha;
     }
@@ -135,53 +145,58 @@ public class Titular implements Menu, Metodos {
     }
 
     public void menuSaldo(int a){
-        String menuGetSaldo = """
-              ___________________________________________________________________________________
+        String menuGetSaldo =linha3.repeat(120) +"\n" + """
               %-64s %12.2f
               """.formatted("SALDO FINAL", conta.getSaldo());
         System.out.println(menuGetSaldo);
     }
-
     public void infoTitularExtrato(String nome){
-        String infoTitular = """  
-               ___________________________________________________________________________________
-               -=-=-=-=-=-=-=-=-=-=-=-=-=-=- EXTRATO - %-11s -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
-               """.formatted(nome);
+        String infoTitular = linha.repeat(120) + "\n" + linha2.repeat(20) + " " + """  
+                  EXTRATO - %-15s""".formatted(nome) + linha2.repeat(27);
         System.out.println(infoTitular);
     }
 
+
     @Override
     public void infoExtrato(){
-        String extrato = """
-                -----------------------------------------------------------------------------------
-                %-4s %-9s %-25s %-15s %-10s %-10s
-                -----------------------------------------------------------------------------------
-                """.formatted("ID", "Tipo", "Nome", "Categoria", "Valor(R$)", "Saldo(R$)");
+        String extrato = linha.repeat(120)+ "\n" + """
+                %-4s %-9s %-25s %-25s %-15s %-15s %-11s %-7s
+                """.formatted("ID", "Tipo", "Nome", "Descrição", "Categoria", "Data", "Valor(R$)", "Saldo(R$)")
+                + linha.repeat(120);
 
-        System.out.print(extrato);
+        System.out.println(extrato);
     }
 
     @Override
-    public int bemVindo(Titular titular) throws NomeInvalidoOuNuloException, SaldoInsuficienteException, ValorInvalidoException, CategoriaNaoDefinidaException {
+    public int bemVindo(Titular titular) throws SaldoInsuficienteException, ValorInvalidoException,
+            CategoriaNaoDefinidaException, NomeInvalidoOuNuloException {
+
         titular.menuInicial();   // Mostra o Menu
-        int escolha = sc.nextInt();  // O usuário escolhe o que deseja fazer
+        int escolha = Integer.parseInt(sc.nextLine().trim()); // O usuário escolhe o que deseja fazer
+
         switch (escolha) {
 
             case 1: // Nova transacao - pode ser Receita(1) ou Despesa(2)
 
                 int opcao = titular.menuTransacoes();
                 if (opcao == 1) {
-                    titular.getConta().extrato.add(titular.getConta().adicionarTransacao(1));//EXCEÇÃO
+                    titular.getConta().extrato.add(titular.getConta().adicionarTransacao(1));
+
                 } else if (opcao == 2) {
                     titular.getConta().extrato.add(titular.getConta().adicionarTransacao(2));
                 }
                 break;
 
             case 2: // Alteracao de Transacao - há varias opcoes dentro do metodo mudarTransacao ver linha 106
-                System.out.println("Digite o ID da transação que você deseja alterar:");
+                System.out.println("Digite o ID da transação que você deseja alterar ou 0 para voltar");
 
                 titular.getConta().imprimeExtrato(titular.getConta().extrato, titular);
                 int id = sc.nextInt();
+                sc.nextLine();
+                if(id == 0){
+                    break;
+                }
+
                 int modificar = titular.menuModificacao();
 
                 int indice = acharTransacao(id, titular.getConta().extrato);
@@ -189,10 +204,14 @@ public class Titular implements Menu, Metodos {
                 break;
 
             case 3: // Remove alguma Transacao e faz a atualizacao do saldo automaticamente
-                System.out.println("Digite o ID da transação que você deseja remover");
+                System.out.println("Digite o ID da transação que você deseja alterar ou 0 para voltar");
                 titular.getConta().imprimeExtrato(titular.getConta().extrato, titular);
 
                 int id2 = sc.nextInt();
+                sc.nextLine();
+                if(id2 == 0){
+                    break;
+                }
                 int indice2 = acharTransacao(id2,titular.getConta().extrato);
                 titular.getConta().atualizaSaldoPosRemocao(titular.getConta().extrato.get(indice2));
                 titular.getConta().extrato.remove(indice2);
@@ -208,9 +227,8 @@ public class Titular implements Menu, Metodos {
                 titular.menuSaldo(1);
                 break;
 
-            default:
-                System.out.println("Entrada incorreta, tente novamente!");
-                break;
+            case 0:
+                System.out.println("Até logo!");
         }
         return escolha;
     }

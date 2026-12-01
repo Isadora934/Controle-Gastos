@@ -1,11 +1,11 @@
 package Transacoes;
-import Excecoes.NomeInvalidoOuNuloException;
+import excecoes.NomeInvalidoOuNuloException;
 
 import java.math.BigDecimal;
 
 public class Receita extends Transacoes {
 
-    String[] categorias = {"SALARIOS", "HONORÁRIOS", "RENDIMENTOS"};
+    String[] categorias = {"SALARIOS", "HONORÁRIOS", "RENDIMENTOS", "FREELA", "OUTROS", "PIBIC", "TUTORIA"};
 
     public Receita(String nome, String descricao, BigDecimal valor, Categoria categoria)throws NomeInvalidoOuNuloException{
         super(nome, descricao, valor, categoria); //super() pega as informações do construtor pai (Transacoes)
@@ -26,8 +26,8 @@ public class Receita extends Transacoes {
     //padronizar extrato, sem isso, as linhas podem ficar tortas
     @Override
     public String toString(){
-        return String.format("%-4d RECEITA   %-25s %-15s +%7.2f",
-                identificador, nomeTrans, planoDeContas.getNomeCat(), valor);
+        return String.format("%-4d RECEITA   %-25s %-25s %-15s %-15s +%7.2f",
+                identificador, nomeTrans, descricao, planoDeContas.getNomeCat(), data, valor);
 
     }
 

@@ -1,9 +1,9 @@
 package RegrasNegocio;
 
-import Excecoes.CategoriaNaoDefinidaException;
-import Excecoes.NomeInvalidoOuNuloException;
-import Excecoes.SaldoInsuficienteException;
-import Excecoes.ValorInvalidoException;
+import excecoes.CategoriaNaoDefinidaException;
+import excecoes.NomeInvalidoOuNuloException;
+import excecoes.SaldoInsuficienteException;
+import excecoes.ValorInvalidoException;
 import Transacoes.Categoria;
 import Transacoes.Transacoes;
 import Transacoes.Receita;
@@ -19,15 +19,16 @@ public class Conta {
 
     protected BigDecimal saldo;
     public List <Transacoes> extrato;
-    Scanner sc = new Scanner(System.in);
+    private final Scanner sc;
 
-    public Conta() {
+    public Conta(Scanner sc) {
         this.extrato = new  ArrayList();
         saldo = BigDecimal.ZERO;
+        this.sc = sc;
     }
 
 
-    public static BigDecimal getSaldo() {
+    public BigDecimal getSaldo() {
         return saldo;
     }
     public void setSaldo(BigDecimal saldo) {
@@ -53,7 +54,7 @@ public class Conta {
         }
     }
 
-    public Transacoes adicionarTransacao(int escolha) throws NomeInvalidoOuNuloException {
+    public Transacoes adicionarTransacao(int escolha) throws NomeInvalidoOuNuloException, ValorInvalidoException {
         if (escolha == 1) {
             return cadastroTransacoes(1);
         } else {
@@ -61,32 +62,39 @@ public class Conta {
         }
     }
 
-    protected Transacoes cadastroTransacoes(int tipo) throws NomeInvalidoOuNuloException {
+    protected Transacoes cadastroTransacoes(int tipo) throws NomeInvalidoOuNuloException, ValorInvalidoException {
 
         System.out.println("Nome: ");
         String nomeTransacao = sc.nextLine();
-        System.out.println("Categoria: ");
+        System.out.println("Descricao: ");
         String descricaoTransacao = sc.nextLine();
-        System.out.println("Valor: ");
-        BigDecimal valorTransacao = sc.nextBigDecimal();
-        sc.nextLine();
+        System.out.println("Categoria: ");
+         // mostrar possiveis categorias
 
-        if (nomeTransacao == null || nomeTransacao.isBlank()) {
-            throw new NomeInvalidoOuNuloException("recusada; saldo continua R$ " + saldo.setScale(2,RoundingMode.HALF_UP) + "\n");
+        String descricaoCategoria = sc.nextLine();
+        System.out.println("Valor: ");
+        BigDecimal valorTransacao = new BigDecimal(sc.nextLine());
+
+        if(valorTransacao.compareTo(BigDecimal.ZERO) == 0){
+            throw new ValorInvalidoException("recusada; saldo continua R$ " +
+                    saldo.setScale(2,RoundingMode.HALF_UP) + "\n");
+        }
+        if (valorTransacao.compareTo(BigDecimal.ZERO) < 0) {
+            throw new ValorInvalidoException("recusada; saldo continua R$ " +
+                    saldo.setScale(2,RoundingMode.HALF_UP) + "\n");
         }
 
         if (tipo == 1) {
-            Categoria categoria = new Categoria(descricaoTransacao);
+            Categoria categoria = new Categoria(descricaoCategoria);
             Receita receita = new Receita(nomeTransacao, descricaoTransacao, valorTransacao, categoria);
             saldo = saldo.add(valorTransacao);
             return receita;
         } else {
-            Categoria categoria = new Categoria(descricaoTransacao);
+            Categoria categoria = new Categoria(descricaoCategoria);
             Despesa despesa = new Despesa(nomeTransacao, descricaoTransacao, valorTransacao, categoria);
             saldo = saldo.subtract(valorTransacao);
             return despesa;
         }
-        Transacoes t = new Transacoes();
 
     }
 
@@ -100,8 +108,8 @@ public class Conta {
         }
     }
 
-    public void mudarTransacao(int indice, int modificacao, List<Transacoes> extrato) throws NomeInvalidoOuNuloException, ValorInvalidoException, SaldoInsuficienteException, CategoriaNaoDefinidaException {
-        Scanner sc = new Scanner(System.in);
+    public void mudarTransacao(int indice, int modificacao, List<Transacoes> extrato) throws NomeInvalidoOuNuloException,
+            ValorInvalidoException, SaldoInsuficienteException, CategoriaNaoDefinidaException {
 
         switch (modificacao) {
             case 1:
@@ -109,32 +117,44 @@ public class Conta {
                 String nomeTransacao = sc.nextLine();
                 extrato.get(indice).setNomeTrans(nomeTransacao);
                 if(nomeTransacao == null || nomeTransacao.isBlank()) {
-                    throw new NomeInvalidoOuNuloException("recusada; saldo continua R$ " + saldo.setScale(2,RoundingMode.HALF_UP) + "\n");
+                    throw new NomeInvalidoOuNuloException("Recusada, aperte 0 e insira um nome válido" +
+                            "- saldo continua R$ " + saldo.setScale(2,RoundingMode.HALF_UP) + "\n");
                 }
                 break;
             case 2:
                 System.out.println("Defina novo valor:");
                 BigDecimal valorTransacao = sc.nextBigDecimal();
+                sc.nextLine();
+                for(Transacoes t : extrato) {
+                    if (extrato.get(indice).getValor().compareTo(BigDecimal.ZERO) <= 0) {
+                        throw new ValorInvalidoException("Recusada, aperte 0 e insira um valor válido " +
+                                "- saldo continua R$ " + saldo.setScale(2,RoundingMode.HALF_UP) + "\n");
+                    }
+                    if (saldo.subtract(extrato.get(indice).getValor()).compareTo(BigDecimal.ZERO) <= 0) {
+                        throw new SaldoInsuficienteException("Recusada, aperte 0 e insira um valor válido " +
+                                "- saldo continua R$ " + saldo.setScale(2,RoundingMode.HALF_UP) + "\n");
+                    }
                 corrigirSaldo(extrato.get(indice).getValor(), valorTransacao, extrato.get(indice));
                 extrato.get(indice).atualizar(valorTransacao);
-                for(Transacoes t : extrato) {
-                    if (t.getValor().compareTo(BigDecimal.ZERO) <= 0) {
-                        throw new ValorInvalidoException("recusada; saldo continua R$ " + saldo.setScale(2,RoundingMode.HALF_UP) + "\n");
-                    }
-                    if (saldo.subtract(t.getValor()).compareTo(BigDecimal.ZERO) > 0) {
-                        throw new SaldoInsuficienteException("recusada; saldo continua R$ " + saldo.setScale(2,RoundingMode.HALF_UP) + "\n");
-                    }
+
                 }
                 break;
             case 3:
                 System.out.println("Defina nova categoria:");
                 String novoNome =  sc.nextLine();
-                extrato.get(indice).setPlanoDeContas(novoNome);
                 if(novoNome == null || novoNome.isBlank()) {
-                    throw new CategoriaNaoDefinidaException("Preencha o nome da transacao. \n");
+                    throw new CategoriaNaoDefinidaException("Preencha o nome da transação. \n");
                 }
+                extrato.get(indice).setPlanoDeContas(novoNome);
                 break;
             case 4:
+                for (Transacoes t : extrato) {
+                    if (saldo.subtract(extrato.get(indice).getValor()).compareTo(BigDecimal.ZERO) <= 0) {
+                        throw new SaldoInsuficienteException("Recusada, aperte 0 e insira um valor válido " +
+                            "- saldo continua R$ " + saldo.setScale(2, RoundingMode.HALF_UP) + "\n");
+
+                }
+            }
                 extrato.set(indice, atualizarDados(extrato.get(indice)));
                 corrigirSaldo(extrato.get(indice).getValor(), extrato.get(indice));
         }
@@ -162,10 +182,12 @@ public class Conta {
         }
 
         if (t.getValor().compareTo(BigDecimal.ZERO) <= 0) {
-            throw new ValorInvalidoException("recusada; saldo continua R$ " + saldo.setScale(2,RoundingMode.HALF_UP) + "\n");
+            throw new ValorInvalidoException("Recusada, aperte 0 e insira um valor válido - saldo continua R$ " +
+                    saldo.setScale(2,RoundingMode.HALF_UP) + "\n");
         }
-        if (saldo.subtract(t.getValor()).compareTo(BigDecimal.ZERO) > 0) {
-            throw new SaldoInsuficienteException("recusada; saldo continua R$ " + saldo.setScale(2,RoundingMode.HALF_UP) + "\n");
+        if (saldo.subtract(t.getValor()).compareTo(BigDecimal.ZERO) < 0) {
+            throw new SaldoInsuficienteException("Recusada, aperte 0 e insira um valor válido - saldo continua R$ " +
+                    saldo.setScale(2,RoundingMode.HALF_UP) + "\n");
         }
 
     }

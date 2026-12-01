@@ -1,14 +1,13 @@
 package Transacoes;
-import Excecoes.CategoriaNaoDefinidaException;
-import Excecoes.NomeInvalidoOuNuloException;
-import RegrasNegocio.Conta;
+import excecoes.CategoriaNaoDefinidaException;
+import excecoes.NomeInvalidoOuNuloException;
 
 import java.math.BigDecimal;
 
 public class Despesa  extends Transacoes {
 
     String[] categorias = {"LUZ", "MORADIA", "ÁGUA", "COMUNICAÇÕES",
-            "ALIMENTAÇÃO", "TRANSPORTE", "SAÚDE", "EDUCAÇÃO", "LAZER"};
+            "ALIMENTAÇÃO", "TRANSPORTE", "SAÚDE", "FACULDADE", "LAZER","RU","OUTROS"};
 
 
     public Despesa(String nome, String descricao, BigDecimal valor, Categoria categoria)throws NomeInvalidoOuNuloException {
@@ -22,7 +21,8 @@ public class Despesa  extends Transacoes {
             	return true;
             } 
         }
-        throw new CategoriaNaoDefinidaException("recusada; saldo continua R$ " + Conta.getSaldo());
+        // throw new CategoriaNaoDefinidaException("recusada; saldo continua R$ " + Conta.getSaldo());
+        return false;
     }
 
     @Override
@@ -32,8 +32,8 @@ public class Despesa  extends Transacoes {
 
     @Override
     public String toString() {
-        return String.format("%-4d DESPESA   %-25s %-15s -%7.2f",
-                identificador, nomeTrans, planoDeContas.getNomeCat(), valor);
+        return String.format("%-4d DESPESA   %-25s %-25s %-15s %-15s -%7.2f",
+                identificador, nomeTrans, descricao,planoDeContas.getNomeCat(), data, valor);
     }
 
 }

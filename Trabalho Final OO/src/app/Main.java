@@ -1,35 +1,38 @@
-package Transacoes;
-import Excecoes.CategoriaNaoDefinidaException;
-import Excecoes.NomeInvalidoOuNuloException;
-import Excecoes.SaldoInsuficienteException;
-import Excecoes.ValorInvalidoException;
+package app;
+import excecoes.CategoriaNaoDefinidaException;
+import excecoes.NomeInvalidoOuNuloException;
+import excecoes.SaldoInsuficienteException;
+import excecoes.ValorInvalidoException;
 import RegrasNegocio.Titular;
+import Transacoes.Transacoes;
+
 import java.util.List;
 import java.util.Scanner;
 
 public class Main {
+
+    public static final Scanner SC = new Scanner(System.in);
+
     static void main(String[] args) throws NomeInvalidoOuNuloException, SaldoInsuficienteException, CategoriaNaoDefinidaException, ValorInvalidoException {
 
-    Scanner sc = new Scanner(System.in);
-    int escolha;
+    int escolha = -1;
 
-    Titular titular = new Titular();
+    Titular titular = new Titular(Main.SC);
     titular.abrirConta();
     titular.verificarCadastro();
 
     do {
-        // O usuário escolhe o que deseja fazer
-        escolha = titular.bemVindo(titular);
+        try{
+            escolha = titular.bemVindo(titular);
+
+        }catch (NomeInvalidoOuNuloException | CategoriaNaoDefinidaException |
+                    SaldoInsuficienteException | ValorInvalidoException ex){
+                System.out.println(ex.getMessage());
+            SC.nextLine();
+        }
     } while (escolha != 0); //Enquanto o usuario não digita 0 o ciclo se repete
 
    }
-
-    public static Transacoes[] aumentarVetor(Transacoes[] transacoes, int a) {
-        int b = 2 * a;
-        Transacoes[] vetorMaior = new Transacoes[b];
-        System.arraycopy(transacoes, 0, vetorMaior, 0, transacoes.length);
-        return vetorMaior;
-    } // Aumenta o vetor transacoes para que possa receber quantas o usuario quiser
 
     public static int acharTransacao(int id, List<Transacoes> extrato){
         int indice;

@@ -1,9 +1,9 @@
-package Interfaces;
+package interfaces;
 
-import Excecoes.CategoriaNaoDefinidaException;
-import Excecoes.NomeInvalidoOuNuloException;
-import Excecoes.SaldoInsuficienteException;
-import Excecoes.ValorInvalidoException;
+import excecoes.CategoriaNaoDefinidaException;
+import excecoes.NomeInvalidoOuNuloException;
+import excecoes.SaldoInsuficienteException;
+import excecoes.ValorInvalidoException;
 import RegrasNegocio.Titular;
 
 public interface Metodos {
