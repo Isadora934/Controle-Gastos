@@ -1,0 +1,12 @@
+# Saídas de compilação Java/Maven
+/target/
+/out/
+*.class
+
+# Metadados de IDEs (não fazem parte do projeto)
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/

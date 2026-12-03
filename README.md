@@ -15,5 +15,8 @@ Neste diretório (diretorio do uml) estarão armazenados os Diagramas UML que o 
 
 | Integrantes | GitHub |
 | :--- | :--- |
-| **Isadora** | [@Isadora934](https://github.com/Isadora934) |
+| **Gabriela de Souza** | [@GarielaSouza](https://github.com/gabbrieladesouza) |
+| **Isadora Carvalho** | [@Isadora934](https://github.com/Isadora934) |
 | **Lana Beatriz** | [@bea-debug](https://github.com/bea-debug) |
+| **Liz Guimel** | [@return-liz](https://github.com/return-liz) |
+| **Matheus Miranda** | [@matUniverse](https://github.com/matUniverse). |
