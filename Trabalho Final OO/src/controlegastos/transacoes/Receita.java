@@ -6,7 +6,7 @@ import java.math.BigDecimal;
 public class Receita extends Transacao {
 
     public Receita(String nome, String descricao, BigDecimal valor, int categoria){
-        super(nome, descricao, valor); //super() pega as informações do construtor pai (Transacoes)
+        super(nome, descricao, valor); //super() pega as informações do construtor pai (Transações)
         this.categoria = Categoria.getCategoria(categoria, TipoTransacao.RECEITA);
     }
 
@@ -20,7 +20,7 @@ public class Receita extends Transacao {
         categoria =  Categoria.getCategoria(opcao, TipoTransacao.RECEITA);
     }
 
-    @Override //polomorfismo de sobrescrita
+    @Override //polimorfismo de sobrescrita
     public BigDecimal calcularEfeitoSaldo(){
         return this.valor;
     }
@@ -37,7 +37,7 @@ public class Receita extends Transacao {
     public int getTipo(){
         return 1;
     }
-    //o String.format formata como a String será mostrada no extrato, ele reserva, também, um espaço na memória para o seu correspondete. Exemplo:
+    //O String.format formata como a String será mostrada no extrato, ele reserva, também, um espaço na memória para o seu correspondete. Exemplo:
     //%2d -> %2 reserva dois espaços de memória à direita; d -> decimal integer (int); referencia identificador
     // %-25 -> %-25 alinha o texto à esquerda, reserva 25 espaços na mémoria; s -> String; referencia nomeTrans
 }

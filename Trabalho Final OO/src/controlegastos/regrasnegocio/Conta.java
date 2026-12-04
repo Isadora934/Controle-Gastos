@@ -1,8 +1,6 @@
 package controlegastos.regrasnegocio;
 
 import controlegastos.excecoes.*;
-import controlegastos.menu.ControladorMenu;
-import controlegastos.menu.MenuConsole;
 import controlegastos.transacoes.*;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
