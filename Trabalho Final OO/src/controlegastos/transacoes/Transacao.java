@@ -1,13 +1,11 @@
 package controlegastos.transacoes;
 
-import controlegastos.excecoes.CategoriaNaoDefinidaException;
-import controlegastos.excecoes.NomeInvalidoOuNuloException;
-import controlegastos.excecoes.SaldoInsuficienteException;
-import controlegastos.excecoes.ValorInvalidoException;
-import controlegastos.regrasnegocio.Conta;
-import controlegastos.regrasnegocio.ValidarDados;
+import controlegastos.excecoes.*;
+import controlegastos.regrasnegocio.*;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public abstract class Transacao {
     private static int contador = 0; //
@@ -27,6 +25,11 @@ public abstract class Transacao {
         nomeTrans = nome;
         this.descricao = descricao;
         this.valor = valor;
+
+        LocalDate dataHoje = LocalDate.now();
+        DateTimeFormatter dataCorreta = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        data = dataHoje.format(dataCorreta);
+
     }
 
     public Transacao(Transacao transacao){
@@ -79,6 +82,10 @@ public abstract class Transacao {
     }
 
     public void setCategoria(int opcao) throws CategoriaNaoDefinidaException {
+    }
+
+    public Categoria getTipoCategoria() {
+        return categoria;
     }
 
     public void setIdentificador(int identificador) {

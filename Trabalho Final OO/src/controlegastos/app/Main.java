@@ -1,5 +1,5 @@
 package controlegastos.app;
-import controlegastos.excecoes.NomeInvalidoOuNuloException;
+import controlegastos.excecoes.*;
 import controlegastos.menu.ControladorMenu;
 import controlegastos.regrasnegocio.Titular;
 import java.util.Scanner;

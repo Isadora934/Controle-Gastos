@@ -1,13 +1,9 @@
 package controlegastos.regrasnegocio;
 
-import controlegastos.excecoes.CategoriaNaoDefinidaException;
-import controlegastos.excecoes.NomeInvalidoOuNuloException;
-import controlegastos.excecoes.SaldoInsuficienteException;
-import controlegastos.excecoes.ValorInvalidoException;
-import controlegastos.excecoes.TransacaoInvalidaException;
-import controlegastos.transacoes.Despesa;
-import controlegastos.transacoes.Receita;
-import controlegastos.transacoes.Transacao;
+import controlegastos.excecoes.*;
+import controlegastos.menu.ControladorMenu;
+import controlegastos.menu.MenuConsole;
+import controlegastos.transacoes.*;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;
@@ -70,15 +66,19 @@ public class Conta {
     }
 
     public void mudarTipoTransacao(Transacao antiga, int indice) throws SaldoInsuficienteException {
-        Transacao nova;
+
         if(antiga instanceof Receita) {
             corrigirSaldo(antiga);
-            nova = new Despesa(antiga);
+            System.out.println("Redefina a Categoria:\n");
+
+
+            Despesa nova = new Despesa (antiga);
             nova.setIdentificador(antiga.getIdentificador());
             extrato.set(indice, nova);
         }else if (antiga instanceof Despesa) {
             corrigirSaldo(antiga);
-            nova = new Receita(antiga);
+
+            Receita nova = new Receita(antiga);
             nova.setIdentificador(antiga.getIdentificador());
             extrato.set(indice, nova);
         }
