@@ -29,8 +29,8 @@ public class Receita extends Transacao {
     //padronizar extrato, sem isso, as linhas podem ficar tortas
     @Override
     public String toString(){
-        return String.format("%-4d RECEITA   %-25s %-15s +%7.2f",
-                identificador, nomeTrans, categoria.getNome(), valor);
+        return String.format("%-13s %-4d RECEITA   %-25S %-25s %-15S +%7.2f",
+                data, identificador, nomeTrans, descricao, categoria.getNome(), valor);
     }
     //o String.format formata como a String será mostrada no extrato, ele reserva, também, um espaço na memória para o seu correspondete. Exemplo:
     //%2d -> %2 reserva dois espaços de memória à direita; d -> decimal integer (int); referencia identificador

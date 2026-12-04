@@ -10,6 +10,13 @@ enum Categoria {
     SALARIO(1, "Salario", TipoTransacao.RECEITA),
     HONORARIO(2, "Honorário", TipoTransacao.RECEITA),
     RENDIMENTO(3, "Rendimento", TipoTransacao.RECEITA),
+    DECIMO_TERCEIRO(4, "Decimo Terceiro", TipoTransacao.RECEITA),
+    HORAS_EXTRAS(5, "Horas extras", TipoTransacao.RECEITA),
+    BONUS(6, "Bonus", TipoTransacao.RECEITA),
+    PENSAO(7, "Pensão", TipoTransacao.RECEITA),
+    COMISSAO(8, "Comissão", TipoTransacao.RECEITA),
+    MESADA(9, "Mesada", TipoTransacao.RECEITA),
+
     LUZ(1, "Luz" , TipoTransacao.DESPESA),
     MORADIA(2, "Moradia", TipoTransacao.DESPESA),
     AGUA(3, "Agua", TipoTransacao.DESPESA),
@@ -19,7 +26,8 @@ enum Categoria {
     SAUDE(7, "Saúde", TipoTransacao.DESPESA),
     EDUCACAO(8, "Educação", TipoTransacao.DESPESA),
     LAZER(9, "Luz", TipoTransacao.DESPESA),
-    OUTRO(0, "Outros", TipoTransacao.QUALQUER);
+
+    OUTRO(10, "Outros", TipoTransacao.QUALQUER);
 
     private final int opcao;
     private final String nome;
@@ -31,18 +39,23 @@ enum Categoria {
         this.tipoTransacao = tipoTransacao;
     }
 
+    //Validação se a categoria pertence ao tipo da transação
     public static void validarCategoria(int tipo, int opcao) throws CategoriaNaoDefinidaException {
         TipoTransacao tipoTransacao;
 
-        if (tipo == 1) { tipoTransacao = TipoTransacao.RECEITA;} else {tipoTransacao = TipoTransacao.DESPESA;}
+        if (tipo == 1) { tipoTransacao = TipoTransacao.RECEITA;
+        } else {
+            tipoTransacao = TipoTransacao.DESPESA;
+        }
 
         for (Categoria categoria : Categoria.values()) {
             if (categoria.opcao == opcao && categoria.tipoTransacao == tipoTransacao) {
-                return;
+            return;
             }
         }
+
         throw new CategoriaNaoDefinidaException("Recusado; Categoria inválida");
-    } //Validação se a categoria pertence ao tipo da transação
+    }
 
     public static void validarCategoria(int opcao, TipoTransacao tipoTransacao) throws CategoriaNaoDefinidaException {
         for (Categoria categoria : Categoria.values()) {
@@ -52,6 +65,19 @@ enum Categoria {
         }
         throw new CategoriaNaoDefinidaException("Recusado; Categoria inválida");
     } //Validação se a categoria pertence ao tipo da transação
+
+    public TipoTransacao getTipoTransacao() {
+        return tipoTransacao;
+    }
+
+    public static int VerificarTipo(Transacao t){
+        if(t.categoria.tipoTransacao == TipoTransacao.RECEITA){
+            return 1;
+        }else{
+            return 2;
+        }
+
+    }
 
     public  static Categoria getCategoria(int opcao, TipoTransacao tipoTransacao){
         for (Categoria categoria : Categoria.values()) {

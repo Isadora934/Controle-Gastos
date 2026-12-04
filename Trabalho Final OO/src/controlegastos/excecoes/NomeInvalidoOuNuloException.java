@@ -5,3 +5,4 @@ public class NomeInvalidoOuNuloException extends Exception {
         super(message);
     }
 }
+
