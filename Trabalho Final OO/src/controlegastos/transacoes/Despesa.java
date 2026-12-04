@@ -10,9 +10,9 @@ public class Despesa  extends Transacao {
         this.categoria = Categoria.getCategoria(categoria, TipoTransacao.DESPESA);
     }
 
-    public Despesa(Transacao transacao){
+    public Despesa(Transacao transacao, int categoriaNova) throws CategoriaNaoDefinidaException {
         super(transacao);
-        categoria = Categoria.OUTRO;
+        setCategoria(categoriaNova);
     }
 
     public void setCategoria(int opcao) throws CategoriaNaoDefinidaException {
@@ -29,5 +29,10 @@ public class Despesa  extends Transacao {
     public String toString() {
         return String.format("%-13s %-4d DESPESA   %-25S %-25s %-15S +%7.2f",
                 data, identificador, nomeTrans, descricao, categoria.getNome(), valor);
+    }
+
+    @Override
+    public int getTipo(){
+        return 2;
     }
 }

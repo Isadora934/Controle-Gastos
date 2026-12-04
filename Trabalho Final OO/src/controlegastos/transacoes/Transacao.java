@@ -10,7 +10,7 @@ import java.time.format.DateTimeFormatter;
 public abstract class Transacao {
     private static int contador = 0; //
 
-    //protected para as clases filhas conseguirem acessar
+    //protected para as classes filhas conseguirem acessar
     int identificador;
     String nomeTrans;
     String descricao;
@@ -20,7 +20,7 @@ public abstract class Transacao {
 
     public Transacao(String nome, String descricao, BigDecimal valor){
         //faltam as exceções, mas acho que isso pode ficar na classe de exceções
-        contador++; //aqui contador recebe 1 toda vez que uma nova Transação é criada
+        contador++; //aqui contador recebe 1 toda a vez que uma nova Transação é criada
         identificador = contador;
         nomeTrans = nome;
         this.descricao = descricao;
@@ -46,8 +46,6 @@ public abstract class Transacao {
         Categoria.validarCategoria(tipo, categoria);
         validarValor(valor);
     }
-
-    //apenas valor usa set, pois é o único que deve ser mudado
 
     public int getIdentificador() {
         return identificador;
@@ -84,10 +82,6 @@ public abstract class Transacao {
     public void setCategoria(int opcao) throws CategoriaNaoDefinidaException {
     }
 
-    public Categoria getTipoCategoria() {
-        return categoria;
-    }
-
     public void setIdentificador(int identificador) {
         this.identificador = identificador;
     }
@@ -99,4 +93,6 @@ public abstract class Transacao {
     }
 
     public abstract BigDecimal calcularEfeitoSaldo();
+
+    public abstract int getTipo();
 }

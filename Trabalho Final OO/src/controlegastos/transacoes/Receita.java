@@ -10,9 +10,9 @@ public class Receita extends Transacao {
         this.categoria = Categoria.getCategoria(categoria, TipoTransacao.RECEITA);
     }
 
-    public Receita(Transacao transacao){
+    public Receita(Transacao transacao, int categoriaNova) throws CategoriaNaoDefinidaException {
         super(transacao);
-        categoria = Categoria.OUTRO;
+        setCategoria(categoriaNova);
     }
 
     public void setCategoria(int opcao) throws CategoriaNaoDefinidaException {
@@ -31,6 +31,11 @@ public class Receita extends Transacao {
     public String toString(){
         return String.format("%-13s %-4d RECEITA   %-25S %-25s %-15S +%7.2f",
                 data, identificador, nomeTrans, descricao, categoria.getNome(), valor);
+    }
+
+    @Override
+    public int getTipo(){
+        return 1;
     }
     //o String.format formata como a String será mostrada no extrato, ele reserva, também, um espaço na memória para o seu correspondete. Exemplo:
     //%2d -> %2 reserva dois espaços de memória à direita; d -> decimal integer (int); referencia identificador

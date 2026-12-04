@@ -65,20 +65,15 @@ public class Conta {
         }
     }
 
-    public void mudarTipoTransacao(Transacao antiga, int indice) throws SaldoInsuficienteException {
-
+    public void mudarTipoTransacao(Transacao antiga, int indice, int categoriaNova) throws SaldoInsuficienteException, CategoriaNaoDefinidaException {
         if(antiga instanceof Receita) {
             corrigirSaldo(antiga);
-            System.out.println("Redefina a Categoria:\n");
-
-
-            Despesa nova = new Despesa (antiga);
+            Despesa nova = new Despesa (antiga, categoriaNova );
             nova.setIdentificador(antiga.getIdentificador());
             extrato.set(indice, nova);
         }else if (antiga instanceof Despesa) {
             corrigirSaldo(antiga);
-
-            Receita nova = new Receita(antiga);
+            Receita nova = new Receita(antiga, categoriaNova);
             nova.setIdentificador(antiga.getIdentificador());
             extrato.set(indice, nova);
         }
