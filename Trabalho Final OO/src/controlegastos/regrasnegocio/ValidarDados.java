@@ -1,8 +1,8 @@
 package controlegastos.regrasnegocio;
 
+import controlegastos.excecoes.CaracterInvalidoException;
 import controlegastos.excecoes.NomeInvalidoOuNuloException;
 
-import java.net.PortUnreachableException;
 
 public class ValidarDados {
     private static boolean validarTexto(String texto) {
@@ -10,17 +10,25 @@ public class ValidarDados {
     }
 
     // Verifica se o usuario esta usando apenas letras maiusculas ou minusculas para definir nome e descrição
-    private static boolean validarCaracteres(String texto) {
-
-        int cont = 0;
-
+    private static boolean validarCaracteres(String texto) throws CaracterInvalidoException{
+    	String caracteresInvalidos = "";
         for(int i = 0; i < texto.length(); i++) {
             char c = texto.charAt(i);
-            boolean letrasM = ( (c >= 65 && c <= 90) || (c >= 91 && c <= 122) || c == 32 );
+            boolean letrasM = ( (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c == 32 );
 
             if(!letrasM){
-                cont++;
-                return true;
+            	//verifica se ha
+            	if (!caracteresInvalidos.isEmpty()) {
+                    caracteresInvalidos += ", ";
+                }
+            	caracteresInvalidos += c;
+            }
+        }
+        if (!caracteresInvalidos.isEmpty()) {
+            try {
+                throw new CaracterInvalidoException("Recusado; Caracteres inválidos encontrados: " + caracteresInvalidos);
+            } catch (CaracterInvalidoException e) {
+                throw e;
             }
         }
         return false;

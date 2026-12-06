@@ -12,7 +12,7 @@ public class Despesa  extends Transacao {
 
     public Despesa(Transacao transacao){
         super(transacao);
-        categoria = Categoria.OUTRO;
+        categoria = Categoria.OUTRO_DESPESA;
     }
 
     public void setCategoria(int opcao) throws CategoriaNaoDefinidaException {

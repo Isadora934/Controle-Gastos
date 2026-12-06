@@ -77,6 +77,7 @@ public class MenuConsole {
     public static void mostrarCategoria(int a) {
         if (a == 1) {
             String receita = "Defina a Categoria:\n" +"""
+            		
                     1. SALÁRIO                 6.BONUS
                     2. HONORÁRIO               7.PENSÃO
                     3. RENDIMENTO              8.COMISSÃO
@@ -88,6 +89,7 @@ public class MenuConsole {
 
         }else if (a == 2){
             String despesa = """
+            		
                     1. LUZ                     6.TRANSPORTE
                     2. MORADIA                 7.SAÚDE
                     3. ÁGUA                    8.EDUCAÇÃO
@@ -134,7 +136,6 @@ public class MenuConsole {
                 2. Valor
                 3. Descrição
                 4. Categoria
-                5. Tipo
                 0. Voltar
                 """;
         System.out.println(linha3.repeat(120) + "\n" + linha2.repeat(60) + "\n" + menuRemocao
@@ -201,7 +202,7 @@ public class MenuConsole {
 
     public static void menuCadastroUp(){
         System.out.println(linha3.repeat(120) + "\n" + linha2.repeat(60) + "\n"
-                           + linha4.repeat(44) + "BEM VINDO AO CONTROLE DE GASTOS!" + "\n");
+                           + linha4.repeat(35) + "BEM VINDO AO SISCOF - SISTEMA DE CONTROLE FINANCEIRO" + "\n");
     }
 
 }

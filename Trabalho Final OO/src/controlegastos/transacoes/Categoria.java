@@ -27,7 +27,8 @@ enum Categoria {
     EDUCACAO(8, "Educação", TipoTransacao.DESPESA),
     LAZER(9, "Luz", TipoTransacao.DESPESA),
 
-    OUTRO(10, "Outros", TipoTransacao.QUALQUER);
+    OUTRO_RECEITA(10, "Outros", TipoTransacao.RECEITA),
+	OUTRO_DESPESA(10, "Outros", TipoTransacao.DESPESA);
 
     private final int opcao;
     private final String nome;
