@@ -71,15 +71,6 @@ enum Categoria {
         return tipoTransacao;
     }
 
-    public static int VerificarTipo(Transacao t){
-        if(t.categoria.tipoTransacao == TipoTransacao.RECEITA){
-            return 1;
-        }else{
-            return 2;
-        }
-
-    }
-
     public  static Categoria getCategoria(int opcao, TipoTransacao tipoTransacao){
         for (Categoria categoria : Categoria.values()) {
             if (categoria.opcao == opcao && categoria.tipoTransacao == tipoTransacao) {

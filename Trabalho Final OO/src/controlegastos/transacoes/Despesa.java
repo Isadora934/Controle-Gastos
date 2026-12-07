@@ -27,7 +27,7 @@ public class Despesa  extends Transacao {
 
     @Override
     public String toString() {
-        return String.format("%-13s %-4d DESPESA   %-25S %-25s %-15S +%7.2f",
+        return String.format("%-13s %-4d DESPESA   %-25S %-25s %-15S -%7.2f",
                 data, identificador, nomeTrans, descricao, categoria.getNome(), valor);
     }
 }

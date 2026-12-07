@@ -40,7 +40,9 @@ public abstract class Transacao {
         data = transacao.getData();
     }
 
-    public static void validarTransacao(int tipo, String nome, String descricao, int categoria, BigDecimal valor) throws NomeInvalidoOuNuloException, CategoriaNaoDefinidaException, ValorInvalidoException {
+    public static void validarTransacao(int tipo, String nome, String descricao, int categoria, BigDecimal valor)
+            throws NomeInvalidoOuNuloException, CategoriaNaoDefinidaException, ValorInvalidoException {
+
         ValidarDados.ValidarNome(nome);
         ValidarDados.ValidarDescricao(descricao);
         Categoria.validarCategoria(tipo, categoria);

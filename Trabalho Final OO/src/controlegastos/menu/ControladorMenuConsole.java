@@ -49,7 +49,7 @@ public class ControladorMenuConsole implements ControladorMenu{
                 break;
 
             case 4: // Verificar saldo
-                extracted(titular);
+                mostrarSaldo(titular);
                 break;
 
             case 5: //Imprimir EXTRATO
@@ -69,7 +69,7 @@ public class ControladorMenuConsole implements ControladorMenu{
         return escolha;
     }
 
-    private static void extracted(Titular titular) {
+    private static void mostrarSaldo(Titular titular) {
         MenuConsole.mostrarMenuSaldo(titular);
     }
 
