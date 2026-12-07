@@ -2,4 +2,4 @@
 
 Esta pasta é destinada à documentação de validação do projeto **Controle-Gastos**, reunindo:
 - Relatório Técnico
-- Roteiro de Testes
+- Tabela de Testes
